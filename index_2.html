@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-192_2.png">
 <title>Planner</title>
 <script>
-  try { var p = localStorage.getItem("theme"); if (p === "light" || p === "dark") document.documentElement.setAttribute("data-theme", p); } catch (e) {}
+  try { var p = localStorage.getItem("p2:theme"); if (p === "light" || p === "dark") document.documentElement.setAttribute("data-theme", p); } catch (e) {}
   // 무료 웹폰트: 고른 글꼴만 내려받음 (오프라인이면 기본 글꼴로 자동 대체)
   window.FONT_URLS = {
     pretendard: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
@@ -26,7 +26,7 @@
     if (!window.FONT_URLS[k] || document.getElementById("font-" + k)) return;
     var l = document.createElement("link"); l.id = "font-" + k; l.rel = "stylesheet"; l.href = window.FONT_URLS[k]; document.head.appendChild(l);
   };
-  try { var f = localStorage.getItem("font"); if (f && window.FONT_URLS[f]) { document.documentElement.setAttribute("data-font", f); window.loadFont(f); } } catch (e) {}
+  try { var f = localStorage.getItem("p2:font"); if (f && window.FONT_URLS[f]) { document.documentElement.setAttribute("data-font", f); window.loadFont(f); } } catch (e) {}
 </script>
 <style>
   /* =========================================================
@@ -683,12 +683,12 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
   from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB76QKgLn_giZbtGU4NUbSv65XQr5JAUaQ",
-  authDomain: "sumins-planner.firebaseapp.com",
-  projectId: "sumins-planner",
-  storageBucket: "sumins-planner.firebasestorage.app",
-  messagingSenderId: "593289365941",
-  appId: "1:593289365941:web:2eab9b32dbf15585eb31fc"
+  apiKey: "AIzaSyAdAKCthtS1G5a27FrPO-GMJy20nKy_b24",
+  authDomain: "planner-share-af39f.firebaseapp.com",
+  projectId: "planner-share-af39f",
+  storageBucket: "planner-share-af39f.firebasestorage.app",
+  messagingSenderId: "471025605983",
+  appId: "1:471025605983:web:2a3931bddf0a00df2a2aea"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -702,8 +702,8 @@ const db = initializeFirestore(app, {
 const WEEK_START = 0; // 한 주의 시작 요일: 1=월요일, 0=일요일
 const $ = (s, r = document) => r.querySelector(s);
 const LS = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  get(k, d) { try { const v = localStorage.getItem("p2:" + k); return v == null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("p2:" + k, v); } catch {} },
 };
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
