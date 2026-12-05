@@ -2,8 +2,8 @@
 // 앱 파일(index_2.html 등)을 수정해서 다시 올릴 때는 아래 버전 숫자를 올려주세요.
 // 테스트용 파생 버전: 원본과 같은 도메인에 올려도 서로의 캐시를 지우지 않도록 전용 접두어 사용
 const PREFIX = "planner-test-";
-const CACHE = PREFIX + "v1";
-const SHELL = ["./index_2.html", "./manifest_2.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = PREFIX + "v2";
+const SHELL = ["./index_2.html", "./manifest_2.json", "./icon-192_2.png", "./icon-512_2.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
